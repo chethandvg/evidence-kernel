@@ -12,8 +12,8 @@ repository-code: "https://github.com/chethandvg/evidence-kernel"
 url: "https://chethandvg.github.io/frequencies-of-life/repos/evidence-kernel/"
 license: Apache-2.0
 doi: 10.5281/zenodo.24035685
-version: 0.1.0
-date-released: "2026-11-07"
+version: 0.1.1
+date-released: "2026-12-08"
 keywords:
   - reproducibility
   - research-software

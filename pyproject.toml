@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.33"]
+requires = ["hatchling>=1.33", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [project]
 name = "evidence-kernel"
-version = "0.1.0"
+version = "0.1.1"
 description = "A claims ledger in which every claim states how it is known, with DOI and retraction checks and cross-language golden-vector test runners."
-readme = "README.md"
+dynamic = ["readme"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Chethan Dandebala Venkatarama" }]
@@ -28,6 +28,23 @@ evidence-kernel = "evidence_kernel.cli:main"
 [project.urls]
 Homepage = "https://chethandvg.github.io/frequencies-of-life/repos/evidence-kernel/"
 Repository = "https://github.com/chethandvg/evidence-kernel"
+
+# The README as PyPI shows it: PyPI does not resolve relative links, so they become links to the
+# files of this version on GitHub.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#|mailto:)([^)]+)\)'
+replacement = '](https://github.com/chethandvg/evidence-kernel/blob/v$HFPR_VERSION/\1)'
+
+# The source package holds the Python package and what its build needs, not the other two
+# languages' packages or the repository's housekeeping.
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/schema", "/README.md", "/CHANGELOG.md", "/CITATION.cff", "/LICENSE", "/NOTICE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/evidence_kernel"]

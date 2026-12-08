@@ -1,6 +1,12 @@
 # golden-vectors (Rust)
 
-Runs shared JSON golden vectors (`golden-vectors@1`) against a Rust implementation. The Python (`evidence_kernel.vectors`) and JavaScript (`golden-vectors`) runners in [evidence-kernel](https://github.com/chethandvg/evidence-kernel) read the same files with the same rules, so one set of vectors proves that every binding agrees.
+Runs shared JSON golden vectors (`golden-vectors@1`) against a Rust implementation. The Python (`evidence_kernel.vectors`) and JavaScript (`golden-vectors`) runners in [evidence-kernel](https://github.com/chethandvg/evidence-kernel) read the same files with the same rules, so one set of vectors checks that every binding agrees.
+
+```toml
+[dev-dependencies]
+golden-vectors = "0.1.1"
+serde_json = "1"
+```
 
 ```rust
 use golden_vectors::{Outcome, f64_arg};

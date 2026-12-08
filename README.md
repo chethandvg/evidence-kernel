@@ -5,6 +5,9 @@
 [![CI](https://github.com/chethandvg/evidence-kernel/actions/workflows/ci.yml/badge.svg)](https://github.com/chethandvg/evidence-kernel/actions/workflows/ci.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24035685.svg)](https://doi.org/10.5281/zenodo.24035685)
+[![crates.io](https://img.shields.io/crates/v/golden-vectors)](https://crates.io/crates/golden-vectors)
+[![PyPI](https://img.shields.io/pypi/v/evidence-kernel)](https://pypi.org/project/evidence-kernel/)
+[![npm](https://img.shields.io/npm/v/golden-vectors)](https://www.npmjs.com/package/golden-vectors)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -28,7 +31,7 @@ Levels: **P** machine-checked proof (Lean 4) · **V** verified numerics · **T**
 ### The `ek` command
 
 ```bash
-pip install "evidence-kernel @ git+https://github.com/chethandvg/evidence-kernel@v0.1.0"
+pip install evidence-kernel
 ```
 
 This installs one tool under two names, `ek` and `evidence-kernel` (Python 3.10 or later). Every command reads a `claims.yaml` ledger, whose paths are relative to the ledger's own folder, and exits with status 1 when a check fails.
@@ -97,7 +100,7 @@ A vector file lists inputs and the outputs that every implementation must give:
 
 The same folder of vectors runs in three languages.
 
-**Rust** (`Cargo.toml`: `golden-vectors = { git = "https://github.com/chethandvg/evidence-kernel", tag = "v0.1.0" }` and `serde_json = "1"` under `[dev-dependencies]`):
+**Rust** (`Cargo.toml`: `golden-vectors = "0.1.1"` and `serde_json = "1"` under `[dev-dependencies]`):
 
 ```rust
 use golden_vectors::{Outcome, f64_arg};
@@ -129,7 +132,7 @@ def test_golden_vectors():
     assert check_dir(Path(__file__).parent / "vectors", my_module) > 0
 ```
 
-**JavaScript or WebAssembly** (`npm install --save-dev github:chethandvg/evidence-kernel#v0.1.0`):
+**JavaScript or WebAssembly** (`npm install --save-dev golden-vectors`; it is an ES module, so load it with `import`):
 
 ```js
 import { test } from "node:test";

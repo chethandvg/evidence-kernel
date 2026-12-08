@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  # release.yml calls this workflow before it uploads anything.
+  workflow_call:
+    inputs:
+      full:
+        description: Check the packages as a release needs it, which here adds asking the registries about the package names (the one pure Python wheel is built either way).
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,3 +31,11 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+  packages:
+    uses: chethandvg/.github/.github/workflows/package-build.yml@v1
+    with:
+      crate: crates/golden-vectors
+      python: "."
+      npm: "."
+      ek-spec: ""
+      full: ${{ inputs.full || false }}

@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- First release on the package registries: `evidence-kernel` (the `ek` command and the Python runner) on [PyPI](https://pypi.org/project/evidence-kernel/), and the golden-vector runners `golden-vectors` on [crates.io](https://crates.io/crates/golden-vectors) and [npm](https://www.npmjs.com/package/golden-vectors). No command and no result has changed since 0.1.0.
+- The crate now carries the LICENSE and NOTICE files, as the Python and npm packages already did.
+- A release now runs the repository's whole ci and builds every package before it uploads anything: the crate is built from its packaged form, the wheel and the source package are installed alone and the tests run against them, and the npm package is installed alone and loaded. ci does the same on every push.
+
 ## [0.1.0] - 2026-11-07
 
 ### Added

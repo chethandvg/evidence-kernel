@@ -25,3 +25,7 @@ CLAUDE.md
 .idea/
 .DS_Store
 Thumbs.db
+
+# Left behind by npm install and npm pack
+package-lock.json
+*.tgz
